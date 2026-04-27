@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Style Walkers Wears Get Your Discount 🎉</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --orange: #ff6b35;
+            --yellow: #ffd23f;
+            --pink: #ee0979;
+            --green: #06d6a0;
+            --dark: #1a1a2e;
+            --card: #ffffff;
+            --text: #1a1a2e;
+            --muted: #6b7280;
+            --display: 'Baloo 2', cursive;
+            --body: 'Nunito', sans-serif;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(0.92);
+            }
+
+            60% {
+                transform: scale(1.04);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: scale(1.55);
+                opacity: 0;
+            }
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        body {
+            font-family: var(--body);
+            background: #fff8f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 0 16px 48px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Confetti pieces */
+        .confetti-piece {
+            position: fixed;
+            top: -20px;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            animation: confetti-fall linear forwards;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* Background blobs */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.18;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .blob1 {
+            width: 400px;
+            height: 400px;
+            background: var(--orange);
+            top: -100px;
+            left: -100px;
+        }
+
+        .blob2 {
+            width: 350px;
+            height: 350px;
+            background: var(--pink);
+            bottom: -80px;
+            right: -80px;
+        }
+
+        .blob3 {
+            width: 300px;
+            height: 300px;
+            background: var(--yellow);
+            top: 40%;
+            left: 50%;
+        }
+
+        /* Banner */
+        .top-banner {
+            width: calc(100% + 32px);
+            background: linear-gradient(90deg, var(--orange), var(--pink));
+            color: white;
+            text-align: center;
+            padding: 10px 16px;
+            font-family: var(--display);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            margin: 0 -16px 0;
+            animation: fadeUp 0.4s ease both;
+        }
+
+        /* Main card */
+        .card {
+            position: relative;
+            z-index: 1;
+            background: var(--card);
+            border-radius: 24px;
+            max-width: 420px;
+            width: 100%;
+            margin-top: 28px;
+            overflow: hidden;
+            box-shadow:
+                0 2px 0 0 var(--orange),
+                0 4px 0 0 rgba(255, 107, 53, 0.4),
+                0 20px 60px rgba(0, 0, 0, 0.12);
+            animation: fadeUp 0.5s ease 0.1s both;
+        }
+
+        /* Card top colorful strip */
+        .card-top {
+            background: linear-gradient(135deg, var(--orange) 0%, var(--pink) 50%, #764ba2 100%);
+            padding: 28px 24px 36px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-top::before {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: var(--card);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+        }
+
+        /* Emoji burst */
+        .emoji-burst {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 10px;
+            animation: pop 0.5s ease 0.4s both;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.2));
+        }
+
+        .shop-name {
+            font-family: var(--display);
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+
+        .shop-tagline {
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        /* Card body */
+        .card-body {
+            padding: 8px 24px 28px;
+        }
+
+        /* Offer badge */
+        .offer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(90deg, #fff3cd, #ffe08a);
+            border: 1.5px solid var(--yellow);
+            border-radius: 30px;
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #92400e;
+            margin: 14px 0 20px;
+            font-family: var(--display);
+            animation: fadeUp 0.5s ease 0.3s both;
+        }
+
+        /* Steps */
+        .steps-title {
+            font-family: var(--display);
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 14px;
+            animation: fadeUp 0.5s ease 0.35s both;
+        }
+
+        .steps {
+            list-style: none;
+            margin-bottom: 22px;
+            animation: fadeUp 0.5s ease 0.4s both;
+        }
+
+        .steps li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px dashed #f0e8e0;
+            font-size: 0.9rem;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .steps li:last-child {
+            border-bottom: none;
+        }
+
+        .step-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--orange), var(--pink));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--display);
+            font-size: 0.8rem;
+            font-weight: 800;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(255, 107, 53, 0.35);
+        }
+
+        /* Video player */
+        .video-wrap {
+            border-radius: 14px;
+            overflow: hidden;
+            background: #0a0a0a;
+            margin-bottom: 20px;
+            position: relative;
+            animation: fadeUp 0.5s ease 0.45s both;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .video-wrap video {
+            width: 100%;
+            display: block;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+        }
+
+        .no-video {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 36px 16px;
+            gap: 8px;
+            color: #555;
+            font-size: 0.85rem;
+        }
+
+        /* Download button */
+        .btn-download {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--orange), var(--pink));
+            color: white;
+            font-family: var(--display);
+            font-size: 1.15rem;
+            font-weight: 800;
+            cursor: pointer;
+            letter-spacing: 0.02em;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.45);
+            animation: fadeUp 0.5s ease 0.5s both;
+        }
+
+        .btn-download::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.2) 50%, transparent 100%);
+            background-size: 200% auto;
+            animation: shimmer 2.5s linear infinite;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(255, 107, 53, 0.55);
+        }
+
+        .btn-download:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.35);
+        }
+
+        .btn-download:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            animation: none;
+        }
+
+        /* Pulse ring effect on button */
+        .pulse-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            border: 2px solid var(--orange);
+            animation: pulse-ring 1.8s ease-out infinite;
+            pointer-events: none;
+        }
+
+        /* Address */
+        .address-box {
+            margin-top: 20px;
+            background: #fff8f0;
+            border: 1px solid #ffe0cc;
+            border-radius: 12px;
+            padding: 14px 16px;
+            font-size: 0.8rem;
+            color: var(--muted);
+            line-height: 1.6;
+            animation: fadeUp 0.5s ease 0.55s both;
+        }
+
+        .address-box strong {
+            color: var(--orange);
+            font-family: var(--display);
+            font-size: 0.85rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* WhatsApp hint */
+        .wa-hint {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.78rem;
+            color: #166534;
+            font-weight: 600;
+            margin-top: 14px;
+            animation: fadeUp 0.5s ease 0.6s both;
+        }
+
+        /* Footer */
+        .footer {
+            font-size: 0.7rem;
+            color: #c0a090;
+            text-align: center;
+            margin-top: 24px;
+            font-family: var(--display);
+            animation: fadeUp 0.5s ease 0.65s both;
+            z-index: 1;
+            position: relative;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background blobs -->
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+
+    <!-- Top Banner -->
+    <div class="top-banner">🔥 Limited Time Offer — Show this at counter to redeem!</div>
+
+    <!-- Main Card -->
+    <div class="card">
+        <!-- Colorful top section -->
+        <div class="card-top">
+            <span class="emoji-burst">🎁</span>
+            <div class="shop-name" id="shopName">Style Walkers Wears</div>
+            <div class="shop-tagline">Exclusive Discount Offer</div>
+        </div>
+
+        <!-- Body -->
+        <div class="card-body">
+            <div style="text-align:center;">
+                <div class="offer-badge">✨ <span id="offerText">Special Promo — Today Only!</span></div>
+            </div>
+
+            <div class="steps-title">How to claim your discount 👇</div>
+            <ul class="steps">
+                <li>
+                    <div class="step-num">1</div>
+                    <span>Download the promo video below</span>
+                </li>
+                <li>
+                    <div class="step-num">2</div>
+                    <span>Upload it to your <strong>WhatsApp Status</strong></span>
+                </li>
+                <li>
+                    <div class="step-num">3</div>
+                    <span>Show this page at the counter & get your discount!</span>
+                </li>
+            </ul>
+
+            <!-- Video -->
+            <div class="video-wrap">
+                <video id="videoPlayer" controls playsinline>
+                    <source id="videoSource" src="" type="video/mp4" />
+                </video>
+                <div class="no-video" id="noVideo" style="display:none;">
+                    <span style="font-size:2rem;">📭</span>
+                    <span>No promo video yet — check back soon!</span>
+                </div>
+            </div>
+
+            <!-- Download button -->
+            <button class="btn-download" id="downloadBtn" onclick="downloadVideo()">
+                <div class="pulse-ring"></div>
+                👇 Download & Get Discount
+            </button>
+
+            <!-- WhatsApp tip -->
+            <div class="wa-hint">
+                <span style="font-size:1.1rem;">💬</span>
+                After uploading to status, keep it up for at least 6 hours!
+            </div>
+
+            <!-- Address -->
+            <div class="address-box">
+                <strong>📍 Find Us</strong>
+                <span id="addressText">Station Rd, opp. Mini Vidhan Soudha,<br>Shambhognlli, Kalaburagi,
+                    Karnataka</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">Powered by your local store ❤️</div>
+
+    <script>
+        const API = "http://localhost:5000";
+        let videoUrl = "";
+
+        const videoPlayer = document.getElementById("videoPlayer");
+        const videoSource = document.getElementById("videoSource");
+        const noVideo = document.getElementById("noVideo");
+        const downloadBtn = document.getElementById("downloadBtn");
+
+        async function loadContent() {
+            try {
+                const res = await fetch(API + "/video");
+                const data = await res.json();
+
+                videoUrl = data.videoUrl || "";
+
+                if (videoUrl) {
+                    videoSource.src = videoUrl;
+                    videoPlayer.load();
+                    videoPlayer.style.display = "block";
+                    noVideo.style.display = "none";
+                } else {
+                    videoPlayer.style.display = "none";
+                    noVideo.style.display = "flex";
+                    downloadBtn.disabled = true;
+                }
+
+                if (data.shopName) document.getElementById("shopName").textContent = data.shopName;
+                if (data.offerText) document.getElementById("offerText").textContent = data.offerText;
+                if (data.address) document.getElementById("addressText").innerHTML = data.address;
+
+            } catch (err) {
+                console.error("Error:", err);
+                videoPlayer.style.display = "none";
+                noVideo.style.display = "flex";
+                downloadBtn.disabled = true;
+            }
+        }
+
+        function downloadVideo() {
+            if (!videoUrl) { alert("No video available yet."); return; }
+
+            // Cloudinary fl_attachment flag forces browser download
+            const dlUrl = videoUrl.replace('/upload/', '/upload/fl_attachment/');
+
+            const a = document.createElement("a");
+            a.href = dlUrl;
+            a.download = "discount_promo.mp4";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+
+            // Celebrate!
+            launchConfetti();
+        }
+
+        // Lightweight confetti
+        function launchConfetti() {
+            const colors = ["#ff6b35", "#ffd23f", "#ee0979", "#06d6a0", "#764ba2", "#fff"];
+            for (let i = 0; i < 60; i++) {
+                const el = document.createElement("div");
+                el.className = "confetti-piece";
+                el.style.cssText = `
+          left: ${Math.random() * 100}vw;
+          background: ${colors[Math.floor(Math.random() * colors.length)]};
+          width: ${6 + Math.random() * 8}px;
+          height: ${6 + Math.random() * 8}px;
+          border-radius: ${Math.random() > 0.5 ? "50%" : "2px"};
+          animation-duration: ${2 + Math.random() * 3}s;
+          animation-delay: ${Math.random() * 0.8}s;
+        `;
+                document.body.appendChild(el);
+                el.addEventListener("animationend", () => el.remove());
+            }
+        }
+
+        loadContent();
+    </script>
+</body>
+
+</html>

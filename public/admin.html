@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Style Walkers Wears</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #0a0a0f;
+            --surface: #111118;
+            --surface2: #1a1a24;
+            --border: #2a2a3a;
+            --accent: #7c5cfc;
+            --accent2: #c084fc;
+            --danger: #f43f5e;
+            --danger-dim: #2a1020;
+            --text: #e8e6f0;
+            --muted: #6b6880;
+            --success: #34d399;
+            --mono: 'Space Mono', monospace;
+            --sans: 'Syne', sans-serif;
+        }
+
+        body {
+            font-family: var(--sans);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Grid background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(124, 92, 252, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(124, 92, 252, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Glow blobs */
+        body::after {
+            content: '';
+            position: fixed;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(124, 92, 252, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 480px;
+            padding: 32px;
+            box-shadow:
+                0 0 0 1px rgba(124, 92, 252, 0.08),
+                0 32px 64px rgba(0, 0, 0, 0.6),
+                0 0 80px rgba(124, 92, 252, 0.06);
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .header-text h1 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+
+        .header-text p {
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-family: var(--mono);
+            margin-top: 2px;
+        }
+
+        /* DB Badge */
+        .db-badge {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 5px 10px;
+            font-size: 0.7rem;
+            font-family: var(--mono);
+            color: var(--muted);
+            flex-shrink: 0;
+        }
+
+        .db-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--muted);
+            transition: background 0.3s;
+        }
+
+        .db-dot.connected {
+            background: var(--success);
+            box-shadow: 0 0 6px var(--success);
+        }
+
+        /* Section label */
+        .label {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            color: var(--muted);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        /* Video container */
+        .video-wrap {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #0d0d14;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            margin-bottom: 24px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+        }
+
+        .empty-state svg {
+            opacity: 0.3;
+        }
+
+        .empty-state span {
+            font-size: 0.8rem;
+            font-family: var(--mono);
+        }
+
+        /* URL display */
+        .url-display {
+            display: none;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 20px;
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            color: var(--muted);
+            word-break: break-all;
+            line-height: 1.5;
+        }
+
+        .url-display .url-label {
+            color: var(--accent2);
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.65rem;
+        }
+
+        /* Drop zone */
+        .drop-zone {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 24px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            margin-bottom: 16px;
+            position: relative;
+            background: var(--surface2);
+        }
+
+        .drop-zone:hover,
+        .drop-zone.dragging {
+            border-color: var(--accent);
+            background: rgba(124, 92, 252, 0.06);
+        }
+
+        .drop-zone input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+
+        .drop-zone-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .drop-zone-text {
+            font-size: 0.85rem;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .drop-zone-sub {
+            font-size: 0.72rem;
+            color: var(--muted);
+            font-family: var(--mono);
+            margin-top: 4px;
+        }
+
+        .selected-file {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            background: rgba(124, 92, 252, 0.1);
+            border: 1px solid rgba(124, 92, 252, 0.3);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 0.78rem;
+            color: var(--accent2);
+            font-family: var(--mono);
+            margin-bottom: 12px;
+            word-break: break-all;
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 10px;
+            border: none;
+            font-family: var(--sans);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            letter-spacing: 0.01em;
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-upload {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(124, 92, 252, 0.35);
+        }
+
+        .btn-upload:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 28px rgba(124, 92, 252, 0.5);
+        }
+
+        .btn-upload:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .btn-delete {
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+        }
+
+        .btn-delete:hover:not(:disabled) {
+            background: var(--danger-dim);
+            border-color: var(--danger);
+        }
+
+        /* Progress bar */
+        .progress-wrap {
+            display: none;
+            height: 4px;
+            background: var(--surface2);
+            border-radius: 2px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .progress-bar.indeterminate {
+            width: 40%;
+            animation: slide 1.2s ease-in-out infinite;
+        }
+
+        @keyframes slide {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(350%);
+            }
+        }
+
+        /* Status */
+        #status {
+            font-family: var(--mono);
+            font-size: 0.78rem;
+            text-align: center;
+            min-height: 18px;
+            color: var(--muted);
+            transition: color 0.2s;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-icon">🎬</div>
+            <div class="header-text">
+                <h1>Style Walkers Wears</h1>
+            </div>
+            <div class="db-badge">
+                <div class="db-dot" id="dbDot"></div>
+                <span id="dbStatus">connecting…</span>
+            </div>
+        </div>
+
+        <!-- Current video -->
+        <p class="label">Current Video</p>
+        <div class="video-wrap">
+            <div class="empty-state" id="emptyState">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="2" y="3" width="20" height="14" rx="2" />
+                    <path d="m8 21 4-4 4 4" />
+                    <path d="M12 17v4" />
+                </svg>
+                <span>no video stored</span>
+            </div>
+            <video id="videoEl" controls></video>
+        </div>
+
+        <!-- Stored URL
+        <div class="url-display" id="urlDisplay">
+            <span class="url-label">// mongodb › videos › videoUrl</span>
+            <span id="urlText"></span>
+        </div> -->
+
+        <!-- Drop zone -->
+        <p class="label">Upload New Video</p>
+        <div class="drop-zone" id="dropZone">
+            <input type="file" id="fileInput" accept="video/*" />
+            <div class="drop-zone-icon">📁</div>
+            <div class="drop-zone-text">Drop video here or click to browse</div>
+            <div class="drop-zone-sub">mp4, webm, mov — any video format</div>
+        </div>
+
+        <!-- Selected file name -->
+        <div class="selected-file" id="selectedFile">
+            <span>📎</span>
+            <span id="fileName"></span>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-wrap" id="progressWrap">
+            <div class="progress-bar indeterminate" id="progressBar"></div>
+        </div>
+
+        <!-- Actions -->
+        <button class="btn btn-upload" id="uploadBtn" onclick="uploadVideo()">
+            ⬆️ Upload to Server
+        </button>
+        <button class="btn btn-delete" id="deleteBtn" onclick="deleteVideo()">
+            🗑️ Delete from Server
+        </button>
+
+        <p id="status"></p>
+    </div>
+
+    <script>
+        const API = "http://localhost:5000";
+
+        const videoEl = document.getElementById("videoEl");
+        const emptyState = document.getElementById("emptyState");
+        const urlDisplay = document.getElementById("urlDisplay");
+        const urlText = document.getElementById("urlText");
+        const statusEl = document.getElementById("status");
+        const fileInput = document.getElementById("fileInput");
+        const dropZone = document.getElementById("dropZone");
+        const selectedFile = document.getElementById("selectedFile");
+        const fileNameEl = document.getElementById("fileName");
+        const progressWrap = document.getElementById("progressWrap");
+        const uploadBtn = document.getElementById("uploadBtn");
+        const deleteBtn = document.getElementById("deleteBtn");
+        const dbDot = document.getElementById("dbDot");
+        const dbStatusEl = document.getElementById("dbStatus");
+
+        // ── Helpers ──────────────────────────────────────────────────────────────────
+        function setStatus(msg, color = "var(--muted)") {
+            statusEl.textContent = msg;
+            statusEl.style.color = color;
+        }
+
+        function setLoading(active) {
+            uploadBtn.disabled = active;
+            deleteBtn.disabled = active;
+            progressWrap.style.display = active ? "block" : "none";
+        }
+
+        function showVideo(url) {
+            if (url) {
+                videoEl.src = url;
+                videoEl.style.display = "block";
+                emptyState.style.display = "none";
+                urlDisplay.style.display = "block";
+                urlText.textContent = url;
+            } else {
+                videoEl.src = "";
+                videoEl.style.display = "none";
+                emptyState.style.display = "flex";
+                urlDisplay.style.display = "none";
+                urlText.textContent = "";
+            }
+        }
+
+        // ── File input ────────────────────────────────────────────────────────────────
+        fileInput.addEventListener("change", () => {
+            const file = fileInput.files[0];
+            if (file) {
+                fileNameEl.textContent = file.name;
+                selectedFile.style.display = "flex";
+            }
+        });
+
+        dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("dragging"); });
+        dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragging"));
+        dropZone.addEventListener("drop", (e) => {
+            e.preventDefault();
+            dropZone.classList.remove("dragging");
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith("video/")) {
+                // Push file into input
+                const dt = new DataTransfer();
+                dt.items.add(file);
+                fileInput.files = dt.files;
+                fileNameEl.textContent = file.name;
+                selectedFile.style.display = "flex";
+            }
+        });
+
+        // ── Load video ────────────────────────────────────────────────────────────────
+        async function loadVideo() {
+            try {
+                const res = await fetch(API + "/video");
+                const data = await res.json();
+                showVideo(data.videoUrl || "");
+                dbDot.classList.add("connected");
+                dbStatusEl.textContent = "mongodb";
+            } catch {
+                dbStatusEl.textContent = "offline";
+                // setStatus("⚠️ Cannot reach server", "var(--danger)");
+            }
+        }
+
+        // ── Upload ────────────────────────────────────────────────────────────────────
+        async function uploadVideo() {
+            const file = fileInput.files[0];
+            if (!file) { setStatus("⚠️ Select a video file first", "var(--danger)"); return; }
+
+            setLoading(true);
+            setStatus("⏳ Uploading to Cloudinary…");
+
+            const fd = new FormData();
+            fd.append("video", file);
+
+            try {
+                const res = await fetch(API + "/upload", { method: "POST", body: fd });
+                const data = await res.json();
+
+                if (!res.ok) throw new Error(data.error || "Upload failed");
+
+                showVideo(data.videoUrl);
+                fileInput.value = "";
+                selectedFile.style.display = "none";
+                setStatus("✅ Uploaded & saved to MongoDB", "var(--success)");
+            } catch (err) {
+                setStatus("❌ " + err.message, "var(--danger)");
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        // ── Delete ────────────────────────────────────────────────────────────────────
+        async function deleteVideo() {
+            if (!confirm("Delete this video from Cloudinary and MongoDB?")) return;
+
+            setLoading(true);
+            setStatus("⏳ Deleting…");
+
+            try {
+                const res = await fetch(API + "/delete", { method: "DELETE" });
+                const data = await res.json();
+
+                if (!res.ok) throw new Error(data.error || "Delete failed");
+
+                showVideo("");
+                setStatus("🗑️ Deleted from Cloudinary & MongoDB", "var(--danger)");
+            } catch (err) {
+                setStatus("❌ " + err.message, "var(--danger)");
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        // Init
+        loadVideo();
+    </script>
+</body>
+
+</html>
