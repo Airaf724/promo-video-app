@@ -447,7 +447,7 @@
     </div>
 
     <script>
-        const API = "http://localhost:5000";
+        const API = "https://promo-video-app-zoqb.onrender.com";
 
         const videoEl = document.getElementById("videoEl");
         const emptyState = document.getElementById("emptyState");
@@ -527,7 +527,7 @@
                 dbStatusEl.textContent = "mongodb";
             } catch {
                 dbStatusEl.textContent = "offline";
-                // setStatus("⚠️ Cannot reach server", "var(--danger)");
+                setStatus("⚠️ Cannot reach server", "var(--danger)");
             }
         }
 
